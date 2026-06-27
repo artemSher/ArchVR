@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv01', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-ink;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tightest;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-6 md:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-ink px-5 py-3 text-paper shadow-[0_10px_28px_-10px_rgba(10,10,10,0.5)]
+           hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-[0_16px_36px_-10px_rgba(10,10,10,0.55)];
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/10 bg-paper/60 px-5 py-3 text-ink backdrop-blur
+           hover:-translate-y-0.5 hover:border-ink/25 hover:bg-paper;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink/[0.08] bg-paper px-3 py-1.5
+           text-xs font-medium text-ink-soft shadow-[0_1px_2px_rgba(10,10,10,0.03)];
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink/[0.07] bg-paper p-5 shadow-[0_1px_2px_rgba(10,10,10,0.04)]
+           transition-all duration-300 md:p-7;
+  }
+
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_28px_70px_-32px_rgba(10,10,10,0.28)];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* OpenAI-style soft mesh gradient */
+  .mesh-gradient {
+    background-color: #f0eeea;
+    background-image:
+      radial-gradient(at 18% 22%, rgba(196, 149, 106, 0.20) 0px, transparent 55%),
+      radial-gradient(at 82% 14%, rgba(212, 168, 127, 0.16) 0px, transparent 50%),
+      radial-gradient(at 70% 78%, rgba(228, 187, 148, 0.14) 0px, transparent 55%),
+      radial-gradient(at 25% 88%, rgba(196, 149, 106, 0.18) 0px, transparent 50%);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .glass {
+    @apply border border-white/40 bg-paper/70 backdrop-blur-xl;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ink/10 to-transparent;
+  }
+}
